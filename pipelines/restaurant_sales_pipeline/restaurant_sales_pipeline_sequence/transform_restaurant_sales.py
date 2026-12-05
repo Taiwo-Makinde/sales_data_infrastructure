@@ -449,6 +449,25 @@ class FeatureEngineerRestaurantSales:
 
         return restaurant_sales
 
+def revert_price_total (restaurant_sales):
+        """"
+        """
+    def cents_to_decimal(x):
+        if pd.isna(x):
+            return pd.NA
+        return Decimal (x) / 100
+
+    try:
+        restaurant_sales ['Price'] = restaurant_sales ['Price'].apply(cents_to_decimal)
+        restaurant_sales ['Order Total'] = restaurant_sales ['Order Total'].apply(cents_to_decimal)
+
+        logger.info("Successfully Converted data in Price and Order Total columns from cents to decimal.")
+    except Exception as e:
+        logger.exception(f"Failed to convert data in Price and Order Total columns to decimal : {e}")
+        raise 
+
+    return restaurant_sales 
+
 
 
 def run_transformation (restaurant_sales):
@@ -463,7 +482,8 @@ def run_transformation (restaurant_sales):
                  CleanRestaurantSales.fill_item_price_qty_total,
                  CleanRestaurantSales.fill_payment_method,
                  FeatureEngineerRestaurantSales.date_feature,
-                 FeatureEngineerRestaurantSales.diet_feature
+                 FeatureEngineerRestaurantSales.diet_feature,
+                 revert_price_total
                  ]
 
     for function in functions:
