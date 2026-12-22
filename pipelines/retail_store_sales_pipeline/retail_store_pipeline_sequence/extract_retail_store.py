@@ -108,21 +108,21 @@ def extract():
     logger.info("Starting extraction...."
                 f"Reading dataset from file path")
 
-    retail_store_sales = pd.read_csv (retail_sales_file_path)
+    retail_sales = pd.read_csv (retail_sales_file_path)
     logger.info(" Retail Store Sales Dataset extracted successfully... ")
 
-    return retail_store_sales 
+    return retail_sales 
 
 
 def run_extract_sequence () -> pd.DataFrame:
     logger.info("Starting Download Step and Extraction Step...")
 
     if download_kaggle_dataset():
-        retail_store_sales = extract()
+        retail_sales = extract()
 
-        if retail_store_sales is not None:
+        if retail_sales is not None:
             logger.info("Extraction Sequence complete. Dataset is ready for transformation sequence...")
-            return retail_store_sales
+            return retail_sales
 
         else:
             logger.error("\nExtraction failed...")
