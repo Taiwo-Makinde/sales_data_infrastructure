@@ -5,13 +5,12 @@ import logging
 
 # Import customised local packages 
 from sales_data_logs.sales_data_logging_config import setup_logging 
-from restaurant_sales_pipeline_sequence import config_restaurant_sales as config 
 from restaurant_sales_pipeline_sequence.config_restaurant_sales import sales_dw_engine 
 from restaurant_sales_pipeline_sequence.extract_restaurant_sales import run_extract_sequence 
 from restaurant_sales_pipeline_sequence.transform_restaurant_sales import run_transformation 
 from restaurant_sales_pipeline_sequence.load_restaurant_sales import run_load_restaurant_sales 
 
-logger - logging.getLogger (__name__)
+logger = logging.getLogger (__name__)
 
 
 

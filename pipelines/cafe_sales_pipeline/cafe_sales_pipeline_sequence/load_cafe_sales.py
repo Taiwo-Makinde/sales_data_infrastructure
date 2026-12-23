@@ -1,12 +1,10 @@
-# Import standard python libaries 
+    # Import standard python libaries 
 import logging                                                      # For logging
 
 
 # Import third party python packages 
 import pandas as pd                                                  # For dataframe 
 from sqlalchemy import text                                          # for the SQL 
-from sqlalchemy.exc import IntegrityError, SQLAlchemyError
-
 
 # Import customised local packages 
 from sales_data_logs.sales_data_logging_config import setup_logging  # My personalised logging module that outputs logs in single-line json format. 

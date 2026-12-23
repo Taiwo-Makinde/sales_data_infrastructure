@@ -7,7 +7,6 @@ from decimal import Decimal
 from itertools import cycle
 
 # Import third party python packages
-import numpy as np
 import pandas as pd
 
 # Import local and customised python packages

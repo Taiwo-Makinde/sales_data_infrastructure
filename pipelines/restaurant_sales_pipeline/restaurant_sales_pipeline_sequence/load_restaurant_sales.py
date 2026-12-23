@@ -5,9 +5,7 @@ import logging
 
 # Third party python packages 
 import pandas as pd 
-import numpy as np
 from sqlalchemy import text 
-from sqlalchemy import IntegrityError, SQLAlchemyError 
 
 # Import customised local modules 
 from sales_data_logs.sales_data_logging_config import setup_logging 
